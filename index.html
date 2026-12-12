@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUROGANE | Acceso</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        :root {
+            --fondo: #100e0c;
+            --panel: #191511;
+            --dorado: #c4a36a;
+            --dorado-claro: #e0c38d;
+            --rojo: #8f2929;
+            --texto: #e8dfd1;
+            --secundario: #a69b8b;
+            --borde: #493b2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: var(--texto);
+            background:
+                radial-gradient(ellipse at 50% 35%, #302317 0%, transparent 55%),
+                linear-gradient(135deg, #0b0908, #17120e 55%, #0b0908);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 460px;
+            padding: 48px 42px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(25, 21, 17, 0.96);
+            border: 1px solid var(--borde);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
+        }
+
+        .contenedor::before,
+        .contenedor::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-color: var(--dorado);
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .contenedor::before {
+            top: 12px;
+            left: 12px;
+            border-top: 1px solid;
+            border-left: 1px solid;
+        }
+
+        .contenedor::after {
+            right: 12px;
+            bottom: 12px;
+            border-right: 1px solid;
+            border-bottom: 1px solid;
+        }
+
+        .marca {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .marca-japonesa {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--rojo);
+            font-family: "Noto Serif JP", serif;
+            font-size: 25px;
+            letter-spacing: 10px;
+        }
+
+        .marca h1 {
+            color: var(--dorado-claro);
+            font-family: "Cinzel", serif;
+            font-size: 34px;
+            font-weight: 500;
+            letter-spacing: 7px;
+        }
+
+        .marca p {
+            margin-top: 10px;
+            color: var(--secundario);
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .separador {
+            width: 65px;
+            height: 1px;
+            margin: 25px auto;
+            background: var(--dorado);
+        }
+
+        .acceso h2 {
+            margin-bottom: 9px;
+            color: var(--dorado-claro);
+            font-family: "Cinzel", serif;
+            font-size: 21px;
+            font-weight: 500;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .subtitulo {
+            margin-bottom: 30px;
+            color: var(--secundario);
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .campo {
+            margin-bottom: 22px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--dorado);
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 14px 13px;
+            color: var(--texto);
+            background: #100e0c;
+            border: 1px solid var(--borde);
+            outline: none;
+            font-family: "DM Sans", sans-serif;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .campo input:focus {
+            border-color: var(--dorado);
+        }
+
+        .campo input::placeholder {
+            color: #71685c;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            color: #130f0a;
+            background: var(--dorado);
+            border: 1px solid var(--dorado);
+            cursor: pointer;
+            font-family: "Cinzel", serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: var(--dorado-claro);
+            border-color: var(--dorado-claro);
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .alternar {
+            margin-top: 14px;
+            color: var(--dorado);
+            background: transparent;
+            border: 1px solid var(--borde);
+        }
+
+        .alternar:hover {
+            color: var(--dorado-claro);
+            background: #29221a;
+            border-color: var(--dorado);
+        }
+
+        #mensaje {
+            min-height: 25px;
+            margin-top: 20px;
+            color: var(--secundario);
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .pie {
+            margin-top: 35px;
+            color: #71685c;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .contenedor {
+                padding: 42px 25px;
+            }
+
+            .marca h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="contenedor">
+        <header class="marca">
+            <span class="marca-japonesa">黒金</span>
+            <h1>KUROGANE</h1>
+            <p>Tradición · Disciplina · Honor</p>
+            <div class="separador"></div>
+        </header>
+
+        <section class="acceso">
+            <h2 id="titulo">BIENVENIDO</h2>
+            <p class="subtitulo" id="subtitulo">
+                Accede a tu cuenta para continuar.
+            </p>
+
+            <form id="loginForm">
+                <div class="campo">
+                    <label for="usuario">CORREO ELECTRÓNICO</label>
+                    <input
+                        type="email"
+                        id="usuario"
+                        placeholder="usuario@correo.com"
+                        required
+                        autocomplete="email"
+                        autocapitalize="none"
+                        spellcheck="false"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="password">CONTRASEÑA</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Introduce tu contraseña"
+                        required
+                        minlength="6"
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" id="boton">INGRESAR →</button>
+            </form>
+
+            <button type="button" class="alternar" id="alternar">
+                CREAR UNA CUENTA
+            </button>
+
+            <p id="mensaje" role="status" aria-live="polite"></p>
+        </section>
+
+        <footer class="pie">
+            KUROGANE · SISTEMA DE ACCESO
+        </footer>
+    </main>
+
+    <script>
+        const SUPABASE_URL = "https://spvoedyxjauwniowmsuw.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_mwXV6bfdy_ziS2sn8yB2ng_fFmolkTq";
+
+        const sb = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        const formulario = document.getElementById("loginForm");
+        const campoCorreo = document.getElementById("usuario");
+        const campoPassword = document.getElementById("password");
+        const boton = document.getElementById("boton");
+        const alternar = document.getElementById("alternar");
+        const mensaje = document.getElementById("mensaje");
+        const titulo = document.getElementById("titulo");
+        const subtitulo = document.getElementById("subtitulo");
+
+        let modoRegistro = false;
+
+        function mostrarMensaje(texto, error = false) {
+            mensaje.textContent = texto;
+            mensaje.style.color = error ? "#e18b78" : "#c4a36a";
+        }
+
+        function actualizarFormulario() {
+            if (modoRegistro) {
+                titulo.textContent = "CREAR CUENTA";
+                subtitulo.textContent = "Registra tus credenciales para acceder a KUROGANE.";
+                boton.textContent = "REGISTRARSE →";
+                alternar.textContent = "YA TENGO UNA CUENTA";
+                campoPassword.autocomplete = "new-password";
+            } else {
+                titulo.textContent = "BIENVENIDO";
+                subtitulo.textContent = "Accede a tu cuenta para continuar.";
+                boton.textContent = "INGRESAR →";
+                alternar.textContent = "CREAR UNA CUENTA";
+                campoPassword.autocomplete = "current-password";
+            }
+
+            mostrarMensaje("");
+        }
+
+        alternar.addEventListener("click", () => {
+            modoRegistro = !modoRegistro;
+            actualizarFormulario();
+        });
+
+        function traducirError(error) {
+            const texto = (error.message || "").toLowerCase();
+
+            if (texto.includes("invalid login credentials")) {
+                return "Correo o contraseña incorrectos.";
+            }
+
+            if (texto.includes("user already registered")) {
+                return "Este correo ya tiene una cuenta. Inicia sesión.";
+            }
+
+            if (texto.includes("password should be at least")) {
+                return "La contraseña debe tener al menos 6 caracteres.";
+            }
+
+            if (texto.includes("invalid email")) {
+                return "Introduce un correo electrónico válido.";
+            }
+
+            if (texto.includes("email not confirmed")) {
+                return "Debes confirmar tu correo antes de iniciar sesión.";
+            }
+
+            if (texto.includes("rate limit")) {
+                return "Has realizado demasiados intentos. Espera un momento.";
+            }
+
+            return error.message || "Ocurrió un error inesperado.";
+        }
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            const email = campoCorreo.value.trim();
+            const password = campoPassword.value;
+
+            if (!email || !password) {
+                mostrarMensaje("Completa todos los campos.", true);
+                return;
+            }
+
+            if (password.length < 6) {
+                mostrarMensaje("La contraseña debe tener al menos 6 caracteres.", true);
+                return;
+            }
+
+            boton.disabled = true;
+            alternar.disabled = true;
+            boton.textContent = modoRegistro ? "CREANDO CUENTA..." : "INGRESANDO...";
+            mostrarMensaje("Conectando con el sistema...");
+
+            try {
+                if (modoRegistro) {
+                    const { data, error } = await sb.auth.signUp({
+                        email: email,
+                        password: password
+                    });
+
+                    if (error) throw error;
+
+                    if (data.session) {
+                        mostrarMensaje("Cuenta creada. Redirigiendo...");
+                        window.location.href = "bienvenida.html";
+                    } else {
+                        modoRegistro = false;
+                        actualizarFormulario();
+                        mostrarMensaje(
+                            "Cuenta registrada. Revisa tu correo electrónico para confirmar la cuenta."
+                        );
+                    }
+                } else {
+                    const { data, error } = await sb.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                    if (error) throw error;
+
+                    if (!data.session) {
+                        throw new Error("No se pudo iniciar la sesión.");
+                    }
+
+                    mostrarMensaje("Acceso correcto. Redirigiendo...");
+                    window.location.href = "bienvenida.html";
+                }
+            } catch (error) {
+                mostrarMensaje(traducirError(error), true);
+            } finally {
+                boton.disabled = false;
+                alternar.disabled = false;
+
+                if (modoRegistro) {
+                    boton.textContent = "REGISTRARSE →";
+                } else {
+                    boton.textContent = "INGRESAR →";
+                }
+            }
+        });
+
+        async function comprobarSesionExistente() {
+            const { data, error } = await sb.auth.getSession();
+
+            if (!error && data.session) {
+                window.location.href = "bienvenida.html";
+            }
+        }
+
+        comprobarSesionExistente();
+    </script>
+</body>
+</html>

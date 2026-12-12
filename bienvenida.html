@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUROGANE | Bienvenido</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        :root {
+            --fondo: #100e0c;
+            --panel: #191511;
+            --dorado: #c4a36a;
+            --dorado-claro: #e0c38d;
+            --rojo: #8f2929;
+            --texto: #e8dfd1;
+            --secundario: #a69b8b;
+            --borde: #493b2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--texto);
+            background: var(--fondo);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        header {
+            min-height: 75px;
+            padding: 15px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #0b0908;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .logo {
+            color: var(--dorado-claro);
+            font-family: "Cinzel", serif;
+            font-size: 25px;
+            letter-spacing: 5px;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--secundario);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--dorado-claro);
+        }
+
+        .hero {
+            min-height: 480px;
+            padding: 100px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(10, 8, 7, 0.65), rgba(10, 8, 7, 0.92)),
+                radial-gradient(ellipse at center, #49331c 0%, #17100b 65%, #0b0908 100%);
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .hero-contenido {
+            max-width: 750px;
+        }
+
+        .kanji {
+            display: block;
+            margin-bottom: 20px;
+            color: var(--rojo);
+            font-family: "Noto Serif JP", serif;
+            font-size: 45px;
+            letter-spacing: 15px;
+        }
+
+        .hero h1 {
+            color: var(--dorado-claro);
+            font-family: "Cinzel", serif;
+            font-size: clamp(38px, 8vw, 75px);
+            font-weight: 500;
+            letter-spacing: 9px;
+        }
+
+        .hero p {
+            max-width: 550px;
+            margin: 25px auto 0;
+            color: var(--secundario);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .seccion {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .seccion h2 {
+            margin-bottom: 18px;
+            color: var(--dorado-claro);
+            font-family: "Cinzel", serif;
+            font-size: 27px;
+            font-weight: 500;
+            letter-spacing: 3px;
+        }
+
+        .seccion-intro {
+            max-width: 650px;
+            margin: 0 auto 45px;
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .linea {
+            width: 65px;
+            height: 1px;
+            margin: 0 auto 28px;
+            background: var(--dorado);
+        }
+
+        .coleccion {
+            background: #15110d;
+            border-top: 1px solid var(--borde);
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .coleccion-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .pieza {
+            min-height: 210px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #211a13, #110e0b);
+            border: 1px solid var(--borde);
+        }
+
+        .pieza span {
+            margin-bottom: 18px;
+            color: var(--rojo);
+            font-family: "Noto Serif JP", serif;
+            font-size: 30px;
+        }
+
+        .pieza h3 {
+            margin-bottom: 12px;
+            color: var(--dorado);
+            font-family: "Cinzel", serif;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .pieza p {
+            color: var(--secundario);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .filosofia {
+            background: #100e0c;
+        }
+
+        .filosofia p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--secundario);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .cuenta {
+            padding: 70px 20px;
+            text-align: center;
+            background: #191511;
+            border-top: 1px solid var(--borde);
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .cuenta h2 {
+            margin-bottom: 15px;
+            color: var(--dorado-claro);
+            font-family: "Cinzel", serif;
+            font-size: 25px;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .cuenta > p {
+            color: var(--secundario);
+            font-size: 13px;
+        }
+
+        .cuenta-correo {
+            margin: 18px auto 25px;
+            color: var(--dorado);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .cuenta button {
+            width: auto;
+            min-width: 190px;
+            margin: 7px;
+            padding: 13px 20px;
+            color: #130f0a;
+            background: var(--dorado);
+            border: 1px solid var(--dorado);
+            cursor: pointer;
+            font-family: "Cinzel", serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .cuenta button:hover {
+            background: var(--dorado-claro);
+        }
+
+        .cuenta button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .cuenta .eliminar {
+            color: #e5b5a9;
+            background: transparent;
+            border-color: #8f2929;
+        }
+
+        .cuenta .eliminar:hover {
+            color: white;
+            background: #682020;
+        }
+
+        #mensajeCuenta {
+            min-height: 25px;
+            max-width: 600px;
+            margin: 18px auto 0;
+            color: var(--secundario);
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            padding: 30px 20px;
+            color: #71685c;
+            background: #0b0908;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+            .seccion {
+                padding: 65px 22px;
+            }
+
+            .cuenta button {
+                width: 100%;
+                max-width: 300px;
+                margin: 7px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="#" class="logo">KUROGANE</a>
+
+        <nav>
+            <a href="#inicio">INICIO</a>
+            <a href="#coleccion">COLECCIÓN</a>
+            <a href="#filosofia">FILOSOFÍA</a>
+            <a href="#cuenta">MI CUENTA</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-contenido">
+                <span class="kanji">黒金</span>
+                <h1>KUROGANE</h1>
+                <p>
+                    Una identidad construida sobre la tradición, la disciplina
+                    y el respeto. Cada detalle representa una filosofía.
+                </p>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="linea"></div>
+            <h2>BIENVENIDO</h2>
+            <p class="seccion-intro">
+                Has iniciado sesión correctamente. Ya formas parte del
+                espacio KUROGANE.
+            </p>
+        </section>
+
+        <section class="seccion coleccion" id="coleccion">
+            <div class="linea"></div>
+            <h2>NUESTRA COLECCIÓN</h2>
+            <p class="seccion-intro">
+                Una selección inspirada en la estética y la tradición japonesa.
+            </p>
+
+            <div class="coleccion-grid">
+                <article class="pieza">
+                    <span>刀</span>
+                    <h3>TRADICIÓN</h3>
+                    <p>El valor de las raíces y el respeto por la historia.</p>
+                </article>
+
+                <article class="pieza">
+                    <span>武</span>
+                    <h3>DISCIPLINA</h3>
+                    <p>La constancia como fundamento de cada propósito.</p>
+                </article>
+
+                <article class="pieza">
+                    <span>金</span>
+                    <h3>IDENTIDAD</h3>
+                    <p>La expresión de una filosofía propia y auténtica.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion filosofia" id="filosofia">
+            <div class="linea"></div>
+            <h2>NUESTRA FILOSOFÍA</h2>
+            <p>
+                KUROGANE representa la unión entre tradición y carácter.
+                Creemos en la importancia de construir una identidad,
+                mantener la disciplina y respetar aquello que nos define.
+            </p>
+        </section>
+
+        <section class="cuenta" id="cuenta">
+            <h2>ÁREA DE MIEMBRO</h2>
+            <p>Sesión iniciada con:</p>
+
+            <div class="cuenta-correo" id="correoUsuario">
+                Comprobando sesión...
+            </div>
+
+            <button type="button" id="cerrarSesion">
+                CERRAR SESIÓN
+            </button>
+
+            <button type="button" class="eliminar" id="eliminarCuenta">
+                ELIMINAR MI CUENTA
+            </button>
+
+            <p id="mensajeCuenta" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>
+        KUROGANE · TRADICIÓN · DISCIPLINA · HONOR
+    </footer>
+
+    <script>
+        const SUPABASE_URL = "https://spvoedyxjauwniowmsuw.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_mwXV6bfdy_ziS2sn8yB2ng_fFmolkTq";
+
+        const sb = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        const correoUsuario = document.getElementById("correoUsuario");
+        const mensajeCuenta = document.getElementById("mensajeCuenta");
+        const botonCerrar = document.getElementById("cerrarSesion");
+        const botonEliminar = document.getElementById("eliminarCuenta");
+
+        function mostrarMensaje(texto, error = false) {
+            mensajeCuenta.textContent = texto;
+            mensajeCuenta.style.color = error ? "#e18b78" : "#c4a36a";
+        }
+
+        async function comprobarSesion() {
+            const { data, error } = await sb.auth.getUser();
+
+            if (error || !data.user) {
+                window.location.replace("index.html");
+                return;
+            }
+
+            correoUsuario.textContent = data.user.email;
+        }
+
+        botonCerrar.addEventListener("click", async () => {
+            botonCerrar.disabled = true;
+            mostrarMensaje("Cerrando sesión...");
+
+            const { error } = await sb.auth.signOut();
+
+            if (error) {
+                mostrarMensaje("No se pudo cerrar la sesión: " + error.message, true);
+                botonCerrar.disabled = false;
+                return;
+            }
+
+            window.location.replace("index.html");
+        });
+
+        botonEliminar.addEventListener("click", async () => {
+            const confirmacion = confirm(
+                "¿Estás seguro de que deseas eliminar tu cuenta? Esta acción es permanente y también eliminará tu acceso a TVoid."
+            );
+
+            if (!confirmacion) return;
+
+            const password = prompt(
+                "Por seguridad, introduce tu contraseña para confirmar la eliminación:"
+            );
+
+            if (password === null) return;
+
+            if (!password.trim()) {
+                mostrarMensaje("Debes introducir tu contraseña.", true);
+                return;
+            }
+
+            botonEliminar.disabled = true;
+            botonCerrar.disabled = true;
+            mostrarMensaje("Verificando identidad...");
+
+            try {
+                const { data: userData, error: userError } = await sb.auth.getUser();
+
+                if (userError || !userData.user) {
+                    throw new Error("No se encontró una sesión activa.");
+                }
+
+                const email = userData.user.email;
+
+                const { error: loginError } = await sb.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                if (loginError) {
+                    throw new Error("La contraseña es incorrecta.");
+                }
+
+                mostrarMensaje("Eliminando cuenta...");
+
+                const { data, error } = await sb.functions.invoke(
+                    "eliminar-cuenta"
+                );
+
+                if (error) {
+                    throw new Error(
+                        error.message || "No se pudo ejecutar la eliminación."
+                    );
+                }
+
+                if (!data || data.success !== true) {
+                    throw new Error(
+                        data?.error || "El servidor no confirmó la eliminación de la cuenta."
+                    );
+                }
+
+                await sb.auth.signOut({ scope: "local" });
+
+                alert("Tu cuenta ha sido eliminada correctamente.");
+                window.location.replace("index.html");
+
+            } catch (error) {
+                mostrarMensaje(error.message || "Ocurrió un error.", true);
+                botonEliminar.disabled = false;
+                botonCerrar.disabled = false;
+            }
+        });
+
+        comprobarSesion();
+    </script>
+</body>
+</html>
